@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>星蓝圣诞 · Blue Christmas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 58%,#0b295b 0%,#04122d 38%,#010615 81%);color:#e3f4ff;font:13px system-ui;overflow:hidden;user-select:none}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:fixed;width:100%;text-align:center;pointer-events:none}header{top:4%}
+header{top:1%;height:14%;filter:drop-shadow(0 3px 2px #305393) drop-shadow(0 0 6px #6daaff)}
+svg{height:100%;max-width:94vw;overflow:visible}
+footer{bottom:max(3%,env(safe-area-inset-bottom));color:#afc7e2;font-size:11px;letter-spacing:.12em}
+nav{display:flex;align-items:center;width:max-content;margin:0 auto 12px;background:#091b37bb;border:1px solid #a2cfff45;border-radius:40px;padding:5px;pointer-events:auto;backdrop-filter:blur(12px)}
+button{font:13px system-ui;background:none;color:#def2ff;border:none;padding:10px 12px;cursor:pointer;border-radius:32px}
+button:first-child{background:#cbeaff;color:#072250}button:hover{box-shadow:inset 0 0 18px #59aaff77}
+@media(max-height:550px){header{top:2%}small,footer span{display:none}nav{margin:0 auto}button{padding:6px 14px}}
+
+#gift{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);width:min(65vw,48vh);height:min(63vw,46vh);padding:0;background:none;box-shadow:none}
+#gift svg{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(184px,48vw,39vh);height:auto;border:1px solid #bdeaff80;border-radius:100px;background:#0a234caa;filter:none;box-shadow:0 0 26px #438fff44,inset 0 0 18px #498cff40;transition:.3s}
+#gift g{filter:drop-shadow(0 0 4px #6bbcff)}
+#gift:hover svg{background:#204c80cc;box-shadow:0 0 34px #62aeff88}
+footer[hidden]{display:none}
+</style>
+<canvas aria-label="蓝色粒子圣诞树"></canvas>
+<header><svg viewBox="0 0 358 104" aria-label="Merry Christmas for you" fill="none" stroke="#f4fbff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(23 4) skewX(-23)">
+<path d="M-8 21 C-3 38 -25 25 -6 13 C7 4 19 3 14 14 L5 44 Q15 18 28 8 L24 43 Q35 13 47 7 C45 22 36 62 54 36 Q66 22 58 26 C48 31 50 56 69 31 L69 43 Q74 21 81 29 Q82 34 87 30 L86 43 Q92 21 98 30 L102 29 Q98 56 115 28 L113 50 C110 74 88 54 119 42 L132 31"/>
+<path d="M162 20 C184 -10 124 8 138 39 Q146 52 164 32 C187 -12 162 1 161 44 Q176 14 174 37 Q173 50 186 29 L185 43 Q193 20 198 30 L203 29 Q198 54 218 26 Q221 49 208 41 L228 31 L234 13 Q218 66 242 28 L241 43 Q254 13 252 43 Q267 13 263 39 Q264 46 272 35"/>
+<path d="M285 30 C276 16 260 62 286 29 Q282 56 302 26 Q306 49 292 41 C311 38 334 12 329 26 Q327 33 319 32 M221 24 L247 21 M206 19 l.4 -1"/>
+</g>
+<g transform="translate(145 54) scale(.69) skewX(-23)">
+<path d="M-6 32 Q28 7 13 5 Q4 7 5 51 Q3 67 0 50 L18 31 C13 53 37 39 29 27 Q19 23 23 30 Q34 36 39 29 L38 43 Q44 21 54 30 M65 28 Q60 58 79 28 L77 50 C73 74 51 54 84 41 L92 30 C85 54 111 40 103 27 Q91 24 97 31 Q106 36 114 28 Q109 57 128 28 C124 58 173 11 162 31 Q159 37 151 34"/>
+</g></svg></header>
+<button id="gift" aria-label="for kk，打开礼盒"><svg viewBox="0 0 184 58" aria-hidden="true"><g transform="translate(56 4) scale(.8) skewX(-23)">
+<path d="M-6 32 Q28 7 13 5 Q4 7 5 51 Q3 67 0 50 L18 31 C13 53 37 39 29 27 Q19 23 23 30 Q34 36 39 29 L38 43 Q44 21 54 30 M62 39 C83 0 67 -9 64 27 L62 44 Q68 21 76 27 Q81 34 65 36 Q73 55 85 32 C102 0 86 0 85 27 L83 44 Q94 19 100 28 Q102 35 87 36 Q95 54 117 29"/>
+</g></svg></button>
+<svg id="caption" aria-label="take it all in" viewBox="0 0 257 62" style="position:fixed;left:50%;transform:translateX(-50%);width:clamp(145px,25vh,245px);height:auto;pointer-events:none;filter:drop-shadow(0 0 5px #71bfff)">
+<g transform="translate(24 4) skewX(-23)">
+<path d="M-7 35 L7 18 L8 9 Q-6 66 22 30 M-4 23 L18 20 M34 28 C28 18 9 57 34 28 Q30 56 47 30 C61 2 47 -4 45 28 L43 44 Q54 18 60 27 Q63 34 47 36 Q55 55 69 32 Q80 21 74 26 C63 29 63 56 86 30"/>
+<path d="M96 28 Q89 59 112 23 L115 10 Q102 66 130 30 M99 18 l.5 -1 M104 23 L125 20"/>
+<path d="M149 29 C140 17 124 61 149 28 Q146 55 162 28 C181 -6 161 3 159 34 Q158 53 177 28 C197 -6 177 4 174 35 Q172 52 193 28"/>
+<path d="M201 28 Q193 57 215 28 L213 43 Q230 13 226 37 Q224 49 245 27 M204 18 l.4 -1"/>
+</g></svg>
+<footer hidden><nav><button id="burst">✧　散开星云</button><button id="pause">暂停</button><button id="reset">复位</button><button id="again">重播</button></nav><span>测试成功 · 拖动旋转　·　滚轮或双指缩放</span></footer>
+<script>
+const items=[],revision=0;let flight=null;function drawGifts(){}
+
+'use strict';
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),{sin,cos,sqrt,PI}=Math,tau=2*PI;
+let seed=2525;
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+const makeSprites=colors=>colors.map(color=>{
+ const c=document.createElement('canvas');c.width=c.height=64;
+ const g=c.getContext('2d'),a=g.createRadialGradient(32,32,0,32,32,32);
+ for(const [r,k] of [[0,'ff'],[.15,'ff'],[.21,'91'],[.45,'29'],[1,'00']])a.addColorStop(r,color+k);
+ g.fillStyle=a;g.fillRect(0,0,64,64);return c
+});
+const sprites=makeSprites(['#1955ff','#339aff','#88e6ff','#e8fcff','#b4ecff','#69c9ff','#a4e6ff']);let treeLights=sprites;
+const particles=[],snow=[];
+function add(r,a,y,color,size){
+ const u=rnd()*2-1,b=rnd()*tau,d=.34*Math.pow(rnd(),.24),l=d*sqrt(1-u*u);
+ particles.push({x:r*cos(a),z:r*sin(a),y:y-.5,X:l*cos(b),Y:d*u,Z:l*sin(b),color,size,phase:rnd()*tau})
+}
+// Branches share a stem, then curve downward into luminous sprays.
+for(let i=0;i<185;i++){
+ const h=(i+3)/188,a=i*2.39996,R=(.032+.374*h)*(.78+.22*rnd());
+ for(let j=0;j<28+54*h;j++){
+  const t=sqrt(rnd()),f=rnd()-.5,r=R*t;
+  const y=h*.79+.01+h*(.19*t*t+.09*f+.025*sin(t*12+a))+rnd()*.022;
+  const color=rnd()<.012?4:t<.62?0:rnd()<.65?1:rnd()<.82?2:3;
+  add(r,a+f*.41+.24*t+sin(t*14)*.04,y,color,color===4? .024:.005+rnd()**3*.015)
+ }
+}
+for(let i=0;i<1500;i++){
+ const h=i/1499;
+ add((.022+.398*h)*Math.min(1,h*18)+rnd()*.006,h*26,-.017+h*.96+(rnd()-.5)*.016,i%12===0?4:i%3?3:2,.007+rnd()*.012);particles[particles.length-1].ribbon=h
+}
+for(let i=0;i<1350;i++)snow.push([rnd(),rnd(),rnd()**3,rnd()*tau]);
+
+// Generate variable-width nib outlines, splitting at pen lifts.
+const strokes=[...document.querySelectorAll('svg path')].flatMap((source,i)=>{
+ const lines=source.getAttribute('d').split(/(?=M)/).map(d=>{
+  const path=source.cloneNode();source.before(path);path.setAttribute('d',d);
+  const n=Math.ceil(path.getTotalLength()*2),left=[],right=[];
+  for(let j=0;j<=n;j++){
+   const p=path.getPointAtLength(j/2),a=path.getPointAtLength(j/2-.65),b=path.getPointAtLength(j/2+.65);
+   const angle=Math.atan2(b.y-a.y,b.x-a.x);
+   const r=(.51+1.55*Math.max(0,Math.sin(angle))**1.6)*Math.min(1,.35+j/9,.35+(n-j)/9);
+   for(const sign of [1,-1]) (sign===1?left:right).push((p.x+sign*r*Math.sin(angle)).toFixed(2)+','+(p.y-sign*r*Math.cos(angle)).toFixed(2))
+  }
+  path.setAttribute('fill','#f5fbff');path.setAttribute('stroke','none');path.setAttribute('d','');
+  return {path,left,right,n,sub:i===3,gift:i===4,caption:!!path.closest("#caption")}
+ });
+ source.remove();return lines
+});
+for(const sub of [false,true]){
+ const group=strokes.filter(s=>!s.gift&&!s.caption&&s.sub===sub),total=group.reduce((a,s)=>a+s.n,0);
+ let t=sub?3.86:.42;
+ for(const s of group){s.start=t;s.duration=(sub?2.45:3.16)*s.n/total;t+=s.duration}
+}
+const caption=document.getElementById('caption');
+const words=strokes.filter(s=>s.caption);
+let elapsedInk=0;
+for(const s of words){s.start=elapsedInk;s.duration=s.n/650;elapsedInk+=s.duration}
+const clamp=x=>Math.max(0,Math.min(1,x));
+const dust=[];
+for(let i=0;i<480;i++){
+ const a=(i%10)*PI/5-PI/2,b=a+PI/5,q=i%2?.42:1,v=rnd(),d=i<190?1:sqrt(rnd());
+ dust.push([d*((1-v)*q*cos(a)+v*(1.42-q)*cos(b)),d*((1-v)*q*sin(a)+v*(1.42-q)*sin(b)),rnd()])
+}
+const sky=document.createElement('canvas');sky.width=1800;sky.height=1100;
+const g=sky.getContext('2d');
+for(let i=0;i<3600;i++){
+ g.fillStyle='rgba(180,221,255,'+(.12+.6*rnd())+')';g.fillRect(rnd()*1800,rnd()*1100,1+rnd(),1+rnd())
+}
+g.transform(1,0,-.46,1,0,0);
+for(let j=0;j<2;j++)for(let x=0;x<2200;x++){
+ const y=420+85*sin(x*.006+j)+24*sin(x*.015)+11*sin(x*.032)+j*45;
+ const a=g.createLinearGradient(0,y-230-140*rnd(),0,y+32);
+ a.addColorStop(0,'transparent');a.addColorStop(.65,j?'#4644af':'#2468a0');a.addColorStop(.88,j?'#7367cf':'#31eadc');a.addColorStop(1,'transparent');
+ g.globalAlpha=(.035+.22*rnd()**3)*(.65+.35*sin(x*.021));g.fillStyle=a;g.fillRect(x,y-410,2,450)
+}
+let W,H,S,C,time=0,angle=0,zoom=1,target=0,mix=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gift=document.querySelector('#gift'),footer=document.querySelector('footer');
+let intro=-2.35,waiting=true;
+const smooth=x=>clamp(x)**2*(3-2*clamp(x));
+const box=[],lid=[];
+function dots(layer,x,y,w,h,n){
+ for(let i=0;i<n;i++){
+  const u=rnd(),v=rnd(),edge=Math.min(u*w,(1-u)*w,v*h,(1-v)*h)<2;
+  layer.push([x+w*u,y+h*v,Math.abs(x+w*u)<13?3:edge?2:rnd()<.8?0:1,rnd()])
+ }
+}
+dots(box,-88,-23,176,111,4700);
+dots(lid,-98,-53,196,28,1800);
+for(let i=0;i<1500;i++){
+ const t=rnd()*tau,b=sin(t),w=1+.13*(rnd()-.5);
+ lid.push([65*b*w,-54-38*b*b*w-30*b*cos(t)*w,rnd()<.6?3:2,rnd()])
+}
+function present(){
+ const t=intro+2.35,lift=smooth(t/.85),fade=1-smooth((t-.72)/.75);
+ ctx.save();ctx.translate(0,-H*.056+4*sin(time*2));ctx.scale(S/460,S/460);
+ ctx.globalAlpha=.6*fade;ctx.drawImage(sprites[0],-200,-205,400,400);
+ ctx.drawImage(sprites[1],-132,75,264,52);
+ for(const layer of [box,lid]){
+  ctx.save();
+  if(layer===lid){ctx.translate(-120*lift,-98*lift);ctx.rotate(-.65*lift)}
+  for(const [x,y,c,p] of layer){
+   const z=3+8*p*p;
+   ctx.globalAlpha=fade*(c<2?.69:1)*(.52+.33*sin(time*2+p*40))*(layer===lid?1-lift*.95:1);
+   ctx.drawImage(sprites[c<2?5+c:c],x-z/2,y-z/2,z,z)
+  }
+  ctx.restore()
+ }
+ ctx.restore()
+}
+gift.onclick=()=>{waiting=false;gift.hidden=true;if(paused){intro=9;footer.hidden=false}};
+
+function resize(){
+ W=innerWidth;H=innerHeight;const d=Math.min(2,devicePixelRatio);
+ cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+ S=Math.min(W*1.04,H<=550?H*.60:Math.min(H*.62,(H-180)*.79));C=H*.506
+}
+resize();onresize=resize;
+function spark(x,y,r,color){
+ ctx.fillStyle=color;ctx.beginPath();
+ for(let i=0;i<8;i++){const a=i*PI/4,l=i%2?r*.13:r;ctx.lineTo(x+l*cos(a)*.72,y+l*sin(a))}
+ ctx.fill()
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.85;ctx.drawImage(sky,-W*.03+W*.02*sin(time*.13),0,W*1.06,H);
+ const captionTime=items.length&&!waiting&&intro>=4.37?(paused?10:flight?time-flight.start-1.38:intro-4.37):-2;
+ caption.style.opacity=1-mix;
+ caption.style.bottom=(H*.03+(H<=550?40:83))+'px';
+ for(const s of strokes){
+  const count=Math.floor((s.n+1)*(s.gift?1:clamp(((s.caption?captionTime:intro)-s.start)/s.duration)));
+  if(s.count===count)continue;
+  s.count=count;
+  s.path.setAttribute('d',count?'M'+s.left.slice(0,count).concat(s.right.slice(0,count).reverse()).join(' ')+'Z':'');
+ }
+ const h=1-clamp(intro/(5.6/1.28));
+
+ for(const [x,y,s,p] of snow){
+  const X=x*W+12*sin(p+time*.32),Y=(y*H+time*(2+21*s))%H;
+  ctx.globalAlpha=.18+.48*s+.13*sin(time+p);
+  if(s>.962)spark(X,Y,3+s*3,'#a6deff');
+  else {ctx.fillStyle='#c2e6ff';ctx.beginPath();ctx.arc(X,Y,.48+1.3*s,0,tau);ctx.fill()}
+ }
+ const scale=S*zoom*(1-.105*clamp(captionTime+1.38)),A=cos(angle),B=sin(angle),m=mix*mix*(3-2*mix),k=1-m;
+ ctx.save();ctx.translate(W/2,C);
+ if(intro<-.85)present();
+ if(waiting){ctx.restore();return}
+ const join=smooth((intro+1.15)/1.15),light=smooth((intro+2.22)/.48);
+ ctx.globalAlpha=.42*k*join;
+ ctx.drawImage(treeLights[0],-scale*.51,scale*.436,scale*1.02,scale*.17);
+ if(intro>=0)for(const p of particles){
+  const reveal=p.ribbon!==undefined?clamp((p.ribbon-h)*120+1):clamp((p.y+.555-h*1.11)*14);
+  if(!reveal)continue;
+  const x=k*p.x+m*p.X,z=k*p.z+m*p.Z,depth=x*B+z*A;
+  const f=scale/(1-depth*.26),X=(x*A-z*B)*f,Y=(k*p.y+m*p.Y+depth*.025+.004*sin(time*1.4+p.y*5))*f;
+  const pulse=sin(p.phase+time*2),size=p.size*f*(1+.14*pulse);
+  ctx.globalAlpha=reveal*Math.max(.045,Math.min(1,(.54+depth*1.45+.17*pulse)*(p.color===0?.62:1)));
+  ctx.drawImage(treeLights[p.color],X-size/2,Y-size/2,size,size);
+  if(p.color===4&&pulse>.78)spark(X,Y,size*.57,'#ffdd96')
+ }
+ const orbit=h*26+angle,rad=(.022+.398*h)*clamp(h*18),depth=rad*sin(orbit),f=scale/(1-depth*.26);
+ const rise=smooth((intro+2.35)/1.25);
+ ctx.translate(join*rad*cos(orbit)*f+sin(join*PI)*S*.14,join*(-.517+.96*h+depth*.025)*f-(1-join)*(H*.056+S*(.06+.19*rise)));
+ const flash=Math.pow(Math.max(0,cos((time-1.2)*1.85)),18);
+ ctx.scale(light,light);
+ ctx.rotate(h*2*PI);
+ const r=scale*(.059+.002*sin(time*2));
+ ctx.globalAlpha=k*light*flash*.75;
+ ctx.drawImage(sprites[2],-3*r,-3*r,6*r,6*r);
+ spark(0,0,1.55*r,'#e2ffff');
+ ctx.globalAlpha=(.48+.35*flash)*k;ctx.drawImage(sprites[1],-2*r,-2*r,4*r,4*r);
+ for(const [x,y,v] of dust){
+  ctx.globalAlpha=k*(.54+.4*sin(time*3+v*18));
+  const d=r*(.095+.135*v);
+  ctx.drawImage(sprites[v>.4?3:2],r*x-d/2,r*y-d/2,d,d)
+ }
+ ctx.restore();drawGifts(scale,m)
+}
+const hands=new Map(),burst=document.querySelector('#burst'),pause=document.querySelector('#pause');
+function state(v){intro=8;target=v;burst.textContent=v?'✧　聚合成树':'✧　散开星云';if(paused)mix=v}
+function label(){pause.textContent=paused?'继续':'暂停'}
+label();burst.onclick=()=>state(1-target);pause.onclick=()=>{paused=!paused;if(paused)mix=target;label()};
+document.querySelector('#reset').onclick=()=>{zoom=1;angle=0;state(0)};
+document.querySelector('#again').onclick=()=>{state(0);flight=null;mix=0;intro=-2.35;waiting=true;gift.hidden=false;footer.hidden=true;time=angle=0;zoom=1;paused=false;label()};
+function magnify(v){zoom=Math.max(.55,Math.min(1.65,zoom*v))}
+cv.onwheel=e=>{e.preventDefault();if(intro<0)return;magnify(Math.exp(-e.deltaY*.001))};
+cv.onpointerdown=e=>{if(intro<0)return;cv.setPointerCapture(e.pointerId);hands.set(e.pointerId,e)};
+cv.onlostpointercapture=e=>hands.delete(e.pointerId);
+cv.onpointermove=e=>{
+ const prev=hands.get(e.pointerId);if(!prev)return;
+ if(hands.size===1)angle+=(e.clientX-prev.clientX)*.012;
+ else{
+  const other=[...hands.values()].find(v=>v.pointerId!==e.pointerId);
+  const dist=v=>Math.max(1,Math.hypot(v.clientX-other.clientX,v.clientY-other.clientY));
+  magnify(dist(e)/dist(prev))
+ }
+ hands.set(e.pointerId,e)
+};
+let last=0,signature='';
+function frame(now){
+ const dt=Math.min(.06,(now-last)/1000);last=now;
+ if(!paused){if(!waiting)intro+=dt;if(intro>=0)footer.hidden=false;time+=dt;if(!hands.size)angle+=dt*.145;mix+=(target-mix)*(1-Math.exp(-dt*(target?4:7)))}
+ const key=[revision,W,H,waiting,intro,time,angle,zoom,mix].join();
+ if(key!==signature){draw();signature=key}
+ requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+</script></html>
+
+
+
+
