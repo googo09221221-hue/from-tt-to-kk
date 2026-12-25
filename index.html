@@ -626,9 +626,9 @@ cv.addEventListener('pointerdown',e=>downPos=[e.clientX,e.clientY]);
 cv.addEventListener('click',e=>{if(!waiting&&intro>4&&downPos&&Math.hypot(e.clientX-downPos[0],e.clientY-downPos[1])<8)selectGift(e.clientX,e.clientY,24)});
 
 
-const musicData=["song0.mp3","song1.mp3","song2.mp3"];
+const musicData=["song3.mp3","song0.mp3","song1.mp3","song2.mp3"];
 const player=new Audio(),music=byId('music'),picker=byId('audioFiles');
-const tracks=['Blue Apple · 柿原朱美','All Night Parking · Adele','TT · TWICE'].map((title,i)=>({title,url:musicData[i]?new URL(musicData[i],location.href).href:""}));
+const tracks=['特别放送 · For kk','Blue Apple · 柿原朱美','All Night Parking · Adele','TT · TWICE'].map((title,i)=>({title,url:musicData[i]?new URL(musicData[i],location.href).href:""}));
 let current=0,slot=-1;
 player.volume=.55;
 function refreshMusic(){
@@ -651,8 +651,8 @@ picker.onchange=()=>{
  let first=-1;
  for(const file of picker.files){
   const stem=file.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z]/g,'');
-  let i=slot>=0?slot:tracks.slice(0,3).findIndex((t,j)=>!t.url&&(j===2?/^(twice)?tt(twice)?$/.test(stem):stem.includes(['blueapple','allnightparking'][j])));
-  if(i<0){i=tracks.length;tracks.push({title:file.name})}
+  let i=slot>=0?slot:tracks.slice(1,4).findIndex((t,j)=>!t.url&&(j===2?/^(twice)?tt(twice)?$/.test(stem):stem.includes(['blueapple','allnightparking'][j])));
+  if(slot<0&&i>=0)i++;if(i<0){i=tracks.length;tracks.push({title:file.name})}
   tracks[i].url=URL.createObjectURL(file);if(first<0)first=i
  }
  picker.value='';refreshMusic();if(first>=0)choose(slot<0&&tracks[0].url&&!player.src?0:first)
@@ -672,6 +672,12 @@ byId('next').onclick=()=>stepSong(1);byId('prev').onclick=()=>stepSong(-1);
 byId('volume').oninput=e=>player.volume=Number(e.target.value);
 byId('mute').onclick=e=>{player.muted=!player.muted;e.target.textContent=player.muted?'取消静音':'静音'};
 byId('repeat').onclick=e=>{player.loop=!player.loop;e.target.textContent=player.loop?'单曲循环':'列表循环'};
+player.onerror=()=>{
+ if(current===0&&player.src===tracks[0].url){
+  byId('musicNote').textContent='新歌暂时无法播放，已切换到 Blue Apple。';
+  choose(1);refreshMusic()
+ }
+};
 player.onplaying=player.onpause=refreshMusic;player.onended=()=>stepSong(1);
 gift.addEventListener('click',()=>{if(tracks[0].url&&!player.src)choose(0)});
 refreshMusic();
