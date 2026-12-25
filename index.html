@@ -64,7 +64,7 @@ dialog button{background:#caeaff;color:#102445}
 #letter p:first-child{text-align:left}
 #letter span{display:inline-block;vertical-align:top;white-space:pre}
 #hat{position:absolute;right:4%;top:8px;width:96px;height:80px;cursor:auto}
-#actions{display:flex;justify-content:center;gap:6px;padding:8px 0;background:#e2f0f8}
+#letters{display:flex;padding:5px;background:#e2f0f8}#letters button{flex:1;color:#244666;background:transparent}#letters button[aria-pressed=true]{background:#244666;color:white}#paper{max-height:calc(92dvh - 112px)}@media(max-width:430px){#actions button{padding:8px}}#actions{display:flex;justify-content:center;gap:6px;padding:8px 0;background:#e2f0f8}
 #actions button{background:transparent;color:#284664}
 #actions button:last-child{background:#244666;color:white}
 #wishes{padding:22px;text-align:left}
@@ -85,7 +85,7 @@ dialog button{background:#caeaff;color:#102445}
 </style>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><filter id="press" x="-2%" width="104%"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="1.25" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <dialog id="card" aria-label="给 kk 的信">
-<div id="paper"><canvas id="hat" width="240" height="200"></canvas><article id="letter"></article></div>
+<div id="letters"><button id="originalLetter">01　第一封信</button><button id="special">02　第二封信</button></div><div id="paper"><canvas id="hat" width="240" height="200"></canvas><article id="letter"></article></div>
 <div id="actions"><button id="skip">看全文</button><button id="rewrite">重播</button><button id="savePNG">存为图片</button><button id="fold">收起</button></div>
 </dialog>
 <dialog id="wishes" aria-label="许愿清单">
@@ -471,7 +471,14 @@ TT`;
 const paper=byId('paper'),letter=byId('letter'),hat=byId('hat'),brush=hat.getContext('2d');
 const chars=[],flakes=[],segmenter=Intl.Segmenter?new Intl.Segmenter('zh',{granularity:'grapheme'}):{segment:t=>Array.from(t,segment=>({segment}))};
 let duration=0,penFrame,follow=true;
-for(const line of message.split('\n')){
+const specialNote="Dear kk：\n哈哈被骗了吧，既然是特别放送怎么能没有贺卡捏~~~其实我对你也不是很了解，但我希望你不用想着怎么回应我这颗小圣诞树，能开心收下就够了。我不是很擅长解读别人情绪，能直接给我正反馈就行。\n马上要到圣诞节的夜晚，这一年也快过了，还是祝你无论今后在哪儿，也能好好吃饭好好睡觉，尽量有平稳的心态，从容应对社会，如果实在有难过撑不下去的时候，就打开这颗小圣诞树看看这封信吧~~只要你愿意回来，这棵树就会再为你亮一次。\n最后的最后，merryChristmas and best wishes for you🩵💚\nYours,\nTT";
+let pageIndex=0;
+function composePage(index){
+ pageIndex=index;byId('special').textContent=index?'02　第二封信':'02　特别放送';letter.replaceChildren();chars.length=0;duration=0;
+ byId('special').setAttribute('aria-pressed',index===0);
+ byId('originalLetter').setAttribute('aria-pressed',index===1);
+ const body=index?message:specialNote;
+ for(const line of body.split('\n')){
  const para=document.createElement('p');letter.append(para);
  for(const {segment} of segmenter.segment(line)){
   const mark=document.createElement('span');mark.textContent=segment;if(/^[，。！？、：）～~]/.test(segment)&&para.lastElementChild){
@@ -481,6 +488,7 @@ for(const line of message.split('\n')){
   chars.push({mark,start:duration});duration+=/[。！？]/.test(segment)?320:/[，、：]/.test(segment)?175:68
  }
  duration+=220;
+}
 }
 // A curved red cap with a snowy brim and pompom.
 for(let i=0;i<4300;i++){
@@ -524,7 +532,10 @@ function writeLetter(){
  tick(start)
 }
 for(const type of ['wheel','touchstart','pointerdown'])paper.addEventListener(type,()=>follow=false);
-function openLetter(){card.showModal();writeLetter()}
+function switchLetter(index){composePage(index);writeLetter()}
+byId('special').onclick=()=>switchLetter(0);
+byId('originalLetter').onclick=()=>switchLetter(1);
+function openLetter(){card.showModal();switchLetter(1)}
 card.onclose=()=>cancelAnimationFrame(penFrame);
 byId('fold').onclick=()=>card.close();
 byId('rewrite').onclick=writeLetter;
@@ -553,7 +564,7 @@ byId('savePNG').onclick=()=>{
   }
  }
  g.putImageData(pixels,0,0);
- out.toBlob(blob=>download(blob,'for-kk.png'))
+ const filename=pageIndex?'for-kk.png':'for-kk-special.png';out.toBlob(blob=>download(blob,filename))
 };
 const wishes=byId('wishes'),input=byId('wishText'),recent=byId('recent'),keyName='blue-kk-wishes-v1';
 let items=[],editing=-1,flight=null,hits=[],revision=0;
